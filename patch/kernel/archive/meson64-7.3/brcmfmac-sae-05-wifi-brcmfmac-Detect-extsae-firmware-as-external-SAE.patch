@@ -1,0 +1,30 @@
+From 0137fe992b3cf2dbf79625f501252105c1fc4144 Mon Sep 17 00:00:00 2001
+From: Chad Wagner <47257594+wagnerch@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 06:35:07 -0500
+Subject: [PATCH 5/5] wifi: brcmfmac: Detect "extsae" firmware as external SAE
+
+Enable external SAE for Synaptics firmware.
+Do not enable firmware SAE for "extsae".
+---
+ drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.c
+index f4185f5..cd53644 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.c
+@@ -40,9 +40,10 @@ static const struct brcmf_feat_fwcap brcmf_fwcap_map[] = {
+ 	{ BRCMF_FEAT_MONITOR_FLAG, "rtap" },
+ 	{ BRCMF_FEAT_MONITOR_FMT_RADIOTAP, "rtap" },
+ 	{ BRCMF_FEAT_DOT11H, "802.11h" },
+-	{ BRCMF_FEAT_SAE, "sae " },
++	{ BRCMF_FEAT_SAE, " sae " },
+ 	{ BRCMF_FEAT_FWAUTH, "idauth" },
+ 	{ BRCMF_FEAT_SAE_EXT, "sae_ext" },
++	{ BRCMF_FEAT_SAE_EXT, "extsae " },
+ };
+ 
+ #ifdef DEBUG
+-- 
+2.53.0
+
